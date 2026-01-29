@@ -1,10 +1,25 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import './index.css'
-import App from './App.jsx'
+import React from "react";
+import ReactDOM from "react-dom/client"
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { AuthProvider } from "./auth/AuthProvider";
+import ProtectedRoute from "./auth/ProtectedRoute";
+import Login from "./pages/Login.jsx"
+import Registre from "./pages/Registre"
+import PaginaPrincipal from "./pages/PaginaPrincipal";
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <AuthProvider>
+      <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={<Login/>}/>
+        <Route path="/registre" element={<Registre/>}/>
+
+        <Route path="/" element={<ProtectedRoute> 
+            <PaginaPrincipal/>
+          </ProtectedRoute>}/>
+      </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  </React.StrictMode>
 )
