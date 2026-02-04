@@ -6,6 +6,7 @@ import ProtectedRoute from "./auth/ProtectedRoute";
 import Login from "./pages/Login.jsx"
 import Registre from "./pages/Registre"
 import PaginaPrincipal from "./pages/PaginaPrincipal";
+import DetalleProyecto from "./pages/DetalleProyecto.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -14,7 +15,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/login" element={<Login/>}/>
         <Route path="/registre" element={<Registre/>}/>
-
+        <Route path="/projects/:id" element={<ProtectedRoute>
+          <DetalleProyecto/>
+            </ProtectedRoute>}/>
         <Route path="/" element={<ProtectedRoute> 
             <PaginaPrincipal/>
           </ProtectedRoute>}/>
