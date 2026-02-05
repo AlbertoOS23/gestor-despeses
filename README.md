@@ -14,3 +14,25 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+# Gestor de Gastos
+
+Aplicación desarrollada con React + Vite y Firebase para la gestión de gastos en un proyecto.
+Permite autenticar usuarios, crear proyectos, gestionar participantes y gastos y visualizar un resumen con los gastos de cada uno de los participantes.
+
+# Requisitos
+- Node.js (v18 o superior)
+- Cuenta de firebase
+
+# Instalación 
+1 Clonar el repositorio:
+git clone https://github.com/AlbertoOS23/gestor-despeses
+cd gestor-despeses
+2 instalar las dependencias:
+npm install
+3 configurar las variables del entorno:
+Copiar .env.example
+Renombrarlo a .env
+Añadari las credenciales de Firebase
+4 Ejecutar el proyecto:
+npm run dev
