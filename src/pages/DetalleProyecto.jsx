@@ -19,7 +19,8 @@ export default function DetalleProyecto() {
     const [editarParticipanteNombre, setEditarParticipanteNombre] = useState("");
     const [participanteError, setParticipanteError] = useState("");
     const [nuevoParticipante, setNuevoParticipante] = useState("");
-
+    const [resumen, setResumen] = useState({});
+    const [totalProyecto, setTotalProyecto] = useState(0);
 
 
 
@@ -58,6 +59,33 @@ export default function DetalleProyecto() {
         return() => unsub();
     }, [id]);
 
+    useEffect(() => {
+        if (!project) return;
+
+        const balance= {};
+
+        project.participantes.forEach((p) => {
+            balance[p.name] = 0;
+        })
+
+    let total = 0;
+
+    gastos.forEach((g) => {
+        total += g.cantidad;
+        
+        const parteAPagar = g.cantidad / g.dividirEntre.length;
+
+        g.dividirEntre.forEach((pagador) =>{
+            balance[pagador] -= parteAPagar;
+        })
+
+        balance[g.pagadoPor] += g.cantidad;
+    })
+
+    setResumen(balance);
+    setTotalProyecto(total);
+}, [gastos, project]);
+
     async function añadirParticipante() {
         const nombre = nuevoParticipante.trim();
 
@@ -74,6 +102,7 @@ export default function DetalleProyecto() {
 
         await updateDoc(doc(db, "projects", id), {
             participantes: nuevosParticipantes
+            
         });
 
         setProject({...project, participantes:nuevosParticipantes});
@@ -96,8 +125,8 @@ export default function DetalleProyecto() {
 
     async function eliminarParticipante(participanteNombre) {
         setParticipanteError("");
-        if (participanteNombre === project.dueñoEmail) {
-            setParticipanteError("No se puede eliminar al dueño del proyecto.")
+        if (participanteNombre === project.duenoEmail) {
+            setParticipanteError("No se puede eliminar al dueno del proyecto.")
             return
         }
 
@@ -171,7 +200,7 @@ export default function DetalleProyecto() {
     return (
       <div>
         <h1>{project.titulo}</h1>
-        <p>Dueño: {project.dueñoEmail}</p>
+        <p>dueno: {project.duenoEmail}</p>
 
         <h3>Participantes</h3>
         <div style={{marginBottom: 12}}>
@@ -280,6 +309,30 @@ export default function DetalleProyecto() {
           ))}
         </ul>
         {gastos.length === 0 && <p> Todavía no hay gastos.</p>}
+
+        <div>
+            <h2>Resumen del proyecto</h2>
+
+                <p>
+                <strong>Total gastado:</strong> {totalProyecto.toFixed(2)} €
+                </p>
+
+                <ul>
+                {project.participantes.map((p) => {
+                    const saldo = resumen[p.name] ?? 0;
+
+                    return (
+                    <li key={p.id}>
+                        {p.name}:{" "}
+                        {saldo > 0 && <span style={{ color: "green" }}>recibe {saldo.toFixed(2)} €</span>}
+                        {saldo < 0 && <span style={{ color: "red" }}>debe {Math.abs(saldo).toFixed(2)} €</span>}
+                        {saldo === 0 && <span>saldo equilibrado</span>}
+                    </li>
+                    );
+                })}
+                </ul>
+        </div>
       </div>
+        
     );
 }

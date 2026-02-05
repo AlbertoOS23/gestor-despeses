@@ -17,7 +17,7 @@ export default function PaginaPrincipal() {
 
         const consulta = query(
             collection(db, "projects"),
-            where ("dueñoId", "==", user.uid)
+            where ("duenoId", "==", user.uid)
         );
 
         const unsub = onSnapshot (consulta, (snap) => {
@@ -61,8 +61,8 @@ export default function PaginaPrincipal() {
 
         await addDoc(collection(db, "projects"), {
             titulo,
-            dueñoId: user.uid,
-            dueñoEmail: user.email,
+            duenoId: user.uid,
+            duenoEmail: user.email,
             participantes: participantesProyecto,
             fechaCreacion: serverTimestamp()
         });
