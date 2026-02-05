@@ -26,7 +26,7 @@ Permite autenticar usuarios, crear proyectos, gestionar participantes y gastos y
 
 # Instalación 
 1 Clonar el repositorio:
-git clone https://github.com/AlbertoOS23/gestor-despeses
+git clone https://github.com/AlbertoOS23/gestor-despeses.git
 cd gestor-despeses
 2 instalar las dependencias:
 npm install
